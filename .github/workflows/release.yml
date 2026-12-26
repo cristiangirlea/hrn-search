@@ -21,11 +21,13 @@ jobs:
           cache: false
       - run: go vet ./...
       - run: go test -count=1 ./...
+      - name: Extract release notes from the changelog
+        run: go run ./cmd/release-notes "$GITHUB_REF_NAME" > "$RUNNER_TEMP/hrn-search-release-notes.md"
       - run: bash .github/release.sh "$GITHUB_REF_NAME"
       - name: Publish binaries and checksums
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          flags=(--generate-notes --verify-tag)
+          flags=(--notes-file "$RUNNER_TEMP/hrn-search-release-notes.md" --verify-tag)
           if [[ $GITHUB_REF_NAME == *-* ]]; then flags+=(--prerelease); fi
           gh release create "$GITHUB_REF_NAME" dist/hrn-search_* dist/SHA256SUMS --title "$GITHUB_REF_NAME" "${flags[@]}"

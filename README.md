@@ -76,4 +76,8 @@ The benchmark gate runs as a normal test. It covers 12 reference expressions fro
 
 A local build reports version `dev`. The release script requires Bash with `sha256sum` or `shasum` (Linux, macOS, or Git Bash). Run `bash .github/release.sh` to dry-run a release at `0.0.0-dev`, or `bash .github/release.sh v0.1.0` to build that version. The script cross-builds standalone binaries for Linux, macOS, and Windows on amd64 and arm64, then writes `dist/SHA256SUMS`. Asset names follow `hrn-search_<version>_<os>_<arch>` with `.exe` on Windows. A maintainer publishes by pushing a `v`-prefixed semantic version tag of at most 64 characters without build metadata. The release workflow runs vet and tests before publishing the binaries and checksums.
 
+Release notes use the single dated `## [X.Y.Z] - YYYY-MM-DD` section matching the
+tag. Keep changelog link definitions and their optional titles on one line; multiline
+definitions are refused. Fenced and indented code examples are preserved literally.
+
 [MIT license](LICENSE)
